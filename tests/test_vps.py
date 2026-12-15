@@ -39,3 +39,7 @@ def test_chargeable_weight_uses_higher_weight():
 def test_parse_amount_handles_commas_and_spaces():
     assert billing.parse_amount("Rs 1,250") == 1250
     assert billing.parse_amount(" 980 ") == 980
+
+
+def test_discount_percent_includes_slab_start():
+    assert [billing.discount_percent(a) for a in (4999, 5000, 19999, 20000)] == [0, 5, 5, 10]
