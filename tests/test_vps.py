@@ -49,3 +49,10 @@ def test_add_line_starts_new_list_each_time():
     billing.add_line("Parcel VPS1001", 100)
     second = billing.add_line("Parcel VPS1002", 90)
     assert second == [{"description": "Parcel VPS1002", "amount": 90}]
+
+
+def test_invoice_total_counts_every_line():
+    result = billing.invoice_total([{"amount": 3000}, {"amount": 2500}])
+    assert result == {"subtotal": 5500, "discount": 275, "gst": 940, "total": 6165}
+    assert billing.invoice_total([{"amount": 4000}])["total"] == 4720
+    assert billing.invoice_total([]) == {"subtotal": 0, "discount": 0, "gst": 0, "total": 0}
