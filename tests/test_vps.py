@@ -29,3 +29,8 @@ def test_summary_command(capsys):
 def test_round_up_kg_minimum_and_whole_numbers():
     assert billing.round_up_kg(0.2) == 1
     assert billing.round_up_kg(4) == 4
+
+
+def test_chargeable_weight_uses_higher_weight():
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5
+    assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
