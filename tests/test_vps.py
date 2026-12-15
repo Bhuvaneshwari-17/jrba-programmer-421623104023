@@ -24,3 +24,8 @@ def test_summary_command(capsys):
 
 
 # ---- my own tests below ----
+
+
+def test_round_up_kg_minimum_and_whole_numbers():
+    assert billing.round_up_kg(0.2) == 1
+    assert billing.round_up_kg(4) == 4
