@@ -43,3 +43,9 @@ def test_parse_amount_handles_commas_and_spaces():
 
 def test_discount_percent_includes_slab_start():
     assert [billing.discount_percent(a) for a in (4999, 5000, 19999, 20000)] == [0, 5, 5, 10]
+
+
+def test_add_line_starts_new_list_each_time():
+    billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+    assert second == [{"description": "Parcel VPS1002", "amount": 90}]
